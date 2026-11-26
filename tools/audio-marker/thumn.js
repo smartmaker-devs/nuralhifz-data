@@ -601,14 +601,21 @@ async function mergePublished(n) {
     const pub = await fetchPublished(n)
     if (!pub) return 0
     if (!Array.isArray(pub.segments) || pub.segments.length !== state.segments.length) return 0
-    let changed = 0, timed = 0
+    let changed = 0, timed = 0, locales = 0
     const last = state.segments.length - 1
     pub.segments.forEach((s, i) => {
       if (typeof s.end !== 'number') return
       if (typeof s.start === 'number') timed++
       if (i === last) return
-      if (state.marks[i] == null || Math.abs(state.marks[i] - s.end) > 0.01) { state.marks[i] = s.end; changed++ }
+      // Le publie ne comble que les TROUS. Une marque locale differente est une
+      // correction en attente de publication : l'ecraser detruirait le travail
+      // de l'utilisateur — arrive le 2026-11-26 sur jazairi/004, ou deux
+      // frontieres corrigees ont ete remplacees par les anciennes au
+      // rechargement, puis republiees telles quelles.
+      if (state.marks[i] == null) { state.marks[i] = s.end; changed++ }
+      else if (Math.abs(state.marks[i] - s.end) > 0.01) locales++
     })
+    if (locales) setStatus(`⚠ ${locales} حدًّا معدَّلًا على هذا الجهاز لم يُنشر بعد — اضغط « إعادة النشر »`, true)
     // une marque locale plus loin mais desormais anterieure a une marque publiee est fausse
     for (let k = 1; k < last; k++) if (state.marks[k] != null && state.marks[k - 1] != null && state.marks[k] <= state.marks[k - 1]) state.marks[k] = null
     try { localStorage.setItem(pubKey(n), String(timed)) } catch {}
