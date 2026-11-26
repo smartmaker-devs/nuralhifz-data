@@ -32,6 +32,8 @@ const DIR = join(ROOT, 'data', 'timings_thumn', 'kouchi')
 const WIN = 0.05          // tranche de mesure (s)
 const SILENCE_DB = -33    // seuil de silence
 const MIN_PAUSE = 0.3     // duree minimale d'une pause (s)
+const SOFT_DB = -36       // jointure sans pause : creux plus bref, mais net
+const SOFT_MIN = 0.10     // duree minimale de ce creux (s)
 const SPAN = 5            // on analyse ±5 s autour de chaque frontiere
 const TOL = 0.05          // tolerance au bord d'une pause (s)
 
@@ -126,15 +128,15 @@ async function levelProfile(url, t) {
   return wins.slice(2)
 }
 
-function pausesOf(wins) {
+function pausesOf(wins, seuil = SILENCE_DB, duree = MIN_PAUSE) {
   const out = []
   let run = null
   for (const w of wins) {
-    if (w.db < SILENCE_DB) { run ??= { start: w.t, end: w.t + WIN }; run.end = w.t + WIN }
+    if (w.db < seuil) { run ??= { start: w.t, end: w.t + WIN }; run.end = w.t + WIN }
     else if (run) { out.push(run); run = null }
   }
   if (run) out.push(run)
-  return out.filter(p => p.end - p.start >= MIN_PAUSE - 1e-9)
+  return out.filter(p => p.end - p.start >= duree - 1e-9)
 }
 
 // ── Controle d'un fichier ────────────────────────────────────────────────────
@@ -154,7 +156,15 @@ async function checkFile(p, label) {
     const mid = (q) => (q.start + q.end) / 2
     const nearest = pauses.slice().sort((x, y) => Math.abs(mid(x) - t) - Math.abs(mid(y) - t))[0]
     const nextP = pauses.find(q => q.start > t + TOL)
-    Object.assign(row, { db: here.db, ok: !!inside, pause: inside, nearest, nextP })
+    // Certains qaris ENCHAINENT deux versets sans reprendre leur souffle : il
+    // n'y a alors aucune pause a marquer, seulement un creux bref et net entre
+    // deux mots. Mesure sur Jazairi, sourate 4 : ses vraies fins de verset
+    // descendent a -59/-63 dB pendant 0,85 a 0,95 s, tandis que ces jointures
+    // tombent a -37/-41 dB pendant 0,15 a 0,20 s. Une coupure en pleine voix,
+    // elle, reste au-dessus de -33 dB. On distingue donc trois cas : pause
+    // franche, jointure sans pause (signalee, non bloquante), pleine voix.
+    const joint = !inside && pausesOf(wins, SOFT_DB, SOFT_MIN).some(q => t >= q.start - TOL && t <= q.end + TOL)
+    Object.assign(row, { db: here.db, ok: !!inside, joint, pause: inside, nearest, nextP })
     rows.push(row)
   }
   return rows
@@ -177,7 +187,7 @@ async function main() {
       targets.push({ label: f, p: JSON.parse(readFileSync(join(DIR, f), 'utf8')) })
     }
   }
-  let bad = 0, total = 0
+  let bad = 0, total = 0, joints = 0
   for (const { label, p } of targets) {
     const rows = await checkFile(p, label)
     if (!rows.length) continue
@@ -185,10 +195,13 @@ async function main() {
     console.log(`\n${label} — sourate ${p.surah} · MP3 ${L.bitrate} kbps ${L.cbr ? 'CBR' : '⚠ debit variable ?'}, ID3 ${L.id3} octets${L.hasInfo ? ', trame Info' : ''}`)
     for (const r of rows) {
       total++
-      if (!r.ok) bad++
-      const verdict = r.ok ? `✓ dans une pause (${fmtT(r.pause.start)} → ${fmtT(r.pause.end)})` : '✗ EN PLEINE VOIX'
+      if (!r.ok && !r.joint) bad++
+      if (r.joint) joints++
+      const verdict = r.ok ? `✓ dans une pause (${fmtT(r.pause.start)} → ${fmtT(r.pause.end)})`
+        : r.joint ? '≈ jointure sans pause — le qari enchaine ici (a verifier a l\'oreille)'
+        : '✗ EN PLEINE VOIX'
       let hint = ''
-      if (!r.ok && r.nearest) {
+      if (!r.ok && !r.joint && r.nearest) {
         const m = (r.nearest.start + r.nearest.end) / 2
         hint = `   pause la plus proche : ${fmtT(r.nearest.start)} → ${fmtT(r.nearest.end)}, milieu ${m.toFixed(2)} s (${m - r.t >= 0 ? '+' : ''}${(m - r.t).toFixed(2)} s)`
         if (r.nextP && r.nextP !== r.nearest) hint += `\n      pause suivante       : ${fmtT(r.nextP.start)} → ${fmtT(r.nextP.end)} (+${(r.nextP.start - r.t).toFixed(2)} s)`
@@ -198,7 +211,7 @@ async function main() {
       if (r.warn) console.log(`      ⚠ ${r.warn}`)
     }
   }
-  console.log(`\n${total - bad}/${total} frontieres dans une pause${bad ? ` — ${bad} A CORRIGER` : ''}`)
+  console.log(`\n${total - bad}/${total} frontieres acceptees${joints ? ` (dont ${joints} jointure(s) sans pause)` : ''}${bad ? ` — ${bad} A CORRIGER` : ''}`)
   process.exit(bad ? 1 : 0)
 }
 export { mp3Layout, levelProfile, pausesOf, checkFile }
