@@ -25,6 +25,8 @@ const RECITERS = [
     server: 'https://github.com/smartmaker-devs/nuralhifz-data/releases/download/audio-kouchi-v1/' },
   { key: 'jazairi', id: 'al_qari_yassin', name: 'Yassine Al-Jazairi', name_ar: 'ياسين الجزائري',
     server: 'https://github.com/smartmaker-devs/nuralhifz-data/releases/download/audio-jazairi-v1/' },
+  { key: 'gharbi', id: 'mustafa_gharbi', name: 'Mustafa Gharbi', name_ar: 'مصطفى غربي',
+    server: 'https://github.com/smartmaker-devs/nuralhifz-data/releases/download/audio-gharbi-v1/' },
   { key: 'benkirane', id: 'abdul_majeed_benkirane', name: 'Abdul-Majeed Benkirane', name_ar: 'عبد المجيب بنكيران',
     server: 'https://github.com/smartmaker-devs/nuralhifz-data/releases/download/audio-benkirane-v1/' },
 ]

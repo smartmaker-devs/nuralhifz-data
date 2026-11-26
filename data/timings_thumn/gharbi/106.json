@@ -1,0 +1,28 @@
+{
+  "schema_version": 3,
+  "granularity": "thumn",
+  "surah": 106,
+  "surah_name_ar": "قريش",
+  "segment_count": 1,
+  "inner_boundaries": 0,
+  "reciter": "mustafa_gharbi",
+  "reciter_name": "Mustafa Gharbi",
+  "audio_url": "https://github.com/smartmaker-devs/nuralhifz-data/releases/download/audio-gharbi-v1/106.mp3",
+  "audio_duration": 34.853,
+  "marked_at": "2026-11-26T12:36:57.777Z",
+  "derived_from": "mono-thumn (aucune frontiere interne)",
+  "segments": [
+    {
+      "eighth_id": 480,
+      "name_ar": "الثمن الأخير",
+      "hizb": 60,
+      "first_verse": 1,
+      "last_verse": 5,
+      "start": 0,
+      "end": 34.853,
+      "continues_before": false,
+      "continues_after": true
+    }
+  ],
+  "complete": true
+}

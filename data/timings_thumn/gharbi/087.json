@@ -1,0 +1,28 @@
+{
+  "schema_version": 3,
+  "granularity": "thumn",
+  "surah": 87,
+  "surah_name_ar": "الأعلى",
+  "segment_count": 1,
+  "inner_boundaries": 0,
+  "reciter": "mustafa_gharbi",
+  "reciter_name": "Mustafa Gharbi",
+  "audio_url": "https://github.com/smartmaker-devs/nuralhifz-data/releases/download/audio-gharbi-v1/087.mp3",
+  "audio_duration": 96.734,
+  "marked_at": "2026-11-26T12:36:57.770Z",
+  "derived_from": "mono-thumn (aucune frontiere interne)",
+  "segments": [
+    {
+      "eighth_id": 473,
+      "name_ar": "الثمن الأول",
+      "hizb": 60,
+      "first_verse": 1,
+      "last_verse": 19,
+      "start": 0,
+      "end": 96.734,
+      "continues_before": false,
+      "continues_after": true
+    }
+  ],
+  "complete": true
+}

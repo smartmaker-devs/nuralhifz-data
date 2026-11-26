@@ -1,0 +1,28 @@
+{
+  "schema_version": 3,
+  "granularity": "thumn",
+  "surah": 80,
+  "surah_name_ar": "عبس",
+  "segment_count": 1,
+  "inner_boundaries": 0,
+  "reciter": "mustafa_gharbi",
+  "reciter_name": "Mustafa Gharbi",
+  "audio_url": "https://github.com/smartmaker-devs/nuralhifz-data/releases/download/audio-gharbi-v1/080.mp3",
+  "audio_duration": 210.721,
+  "marked_at": "2026-11-26T12:36:57.768Z",
+  "derived_from": "mono-thumn (aucune frontiere interne)",
+  "segments": [
+    {
+      "eighth_id": 467,
+      "name_ar": "ثلاثة أثمان",
+      "hizb": 59,
+      "first_verse": 1,
+      "last_verse": 42,
+      "start": 0,
+      "end": 210.721,
+      "continues_before": true,
+      "continues_after": false
+    }
+  ],
+  "complete": true
+}

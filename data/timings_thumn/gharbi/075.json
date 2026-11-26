@@ -1,0 +1,28 @@
+{
+  "schema_version": 3,
+  "granularity": "thumn",
+  "surah": 75,
+  "surah_name_ar": "القيامة",
+  "segment_count": 1,
+  "inner_boundaries": 0,
+  "reciter": "mustafa_gharbi",
+  "reciter_name": "Mustafa Gharbi",
+  "audio_url": "https://github.com/smartmaker-devs/nuralhifz-data/releases/download/audio-gharbi-v1/075.mp3",
+  "audio_duration": 189.289,
+  "marked_at": "2026-11-26T12:36:57.759Z",
+  "derived_from": "mono-thumn (aucune frontiere interne)",
+  "segments": [
+    {
+      "eighth_id": 461,
+      "name_ar": "خمسة أثمان",
+      "hizb": 58,
+      "first_verse": 1,
+      "last_verse": 39,
+      "start": 0,
+      "end": 189.289,
+      "continues_before": false,
+      "continues_after": false
+    }
+  ],
+  "complete": true
+}
