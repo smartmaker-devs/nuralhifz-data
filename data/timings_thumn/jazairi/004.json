@@ -9,7 +9,7 @@
   "reciter_name": "Yassine Al-Jazairi",
   "audio_url": "https://github.com/smartmaker-devs/nuralhifz-data/releases/download/audio-jazairi-v1/004.mp3",
   "audio_duration": 4886.532,
-  "marked_at": "2026-11-26T15:27:56.003Z",
+  "marked_at": "2026-11-26T15:36:20.826Z",
   "segments": [
     {
       "eighth_id": 60,
@@ -177,7 +177,7 @@
       "first_verse": 104,
       "last_verse": 112,
       "start": 3128.428208,
-      "end": 3316.2750870000004
+      "end": 3315.875087000001
     },
     {
       "eighth_id": 77,
@@ -185,7 +185,7 @@
       "hizb": 10,
       "first_verse": 113,
       "last_verse": 122,
-      "start": 3316.2750870000004,
+      "start": 3315.875087000001,
       "end": 3520.8551
     },
     {
@@ -235,7 +235,7 @@
       "first_verse": 156,
       "last_verse": 164,
       "start": 4358.323158,
-      "end": 4571.705252,
+      "end": 4571.505252,
       "shared_boundary": true,
       "first_verse_partial": true,
       "first_verse_char_offset": 88
@@ -246,7 +246,7 @@
       "hizb": 11,
       "first_verse": 165,
       "last_verse": 172,
-      "start": 4571.705252,
+      "start": 4571.505252,
       "end": 4773.943224
     },
     {
