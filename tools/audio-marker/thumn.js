@@ -72,11 +72,28 @@ const GH = {
     return { 'Authorization': `Bearer ${this.getPat()}`, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
   },
   _url(path) { return `https://api.github.com/repos/${this.owner}/${this.repo}/contents/${encodeURIComponent(path).replace(/%2F/g, '/')}` },
+  // Le parametre « _ » est un casse-cache. Sur Android, un 404 obtenu avant
+  // que le fichier existe restait servi depuis le cache du navigateur malgre
+  // cache:'no-store' : l'outil croyait le fichier absent, envoyait sans sha,
+  // et GitHub refusait — « 422 Invalid request. "sha" wasn't supplied », vu le
+  // 2026-11-26 sur jazairi/004 apres 4 tentatives. GitHub ignore ce parametre.
   async getFileSha(path) {
-    const r = await fetch(`${this._url(path)}?ref=${this.branch}`, { headers: this._hdr(), cache: 'no-store' })
+    const r = await fetch(`${this._url(path)}?ref=${this.branch}&_=${Date.now()}`, { headers: this._hdr(), cache: 'no-store' })
     if (r.status === 404) return null
     if (!r.ok) { const e = await r.json().catch(() => ({})); throw new Error(`${r.status}: ${e.message || 'GET failed'}`) }
-    return (await r.json()).sha
+    const j = await r.json()
+    return Array.isArray(j) ? null : j.sha
+  },
+  // Deuxieme chemin vers le sha : le listing du dossier. C'est une autre URL,
+  // donc insensible a un cache empoisonne sur celle du fichier.
+  async shaFromListing(path) {
+    const cut = path.lastIndexOf('/')
+    const r = await fetch(`${this._url(path.slice(0, cut))}?ref=${this.branch}&_=${Date.now()}`, { headers: this._hdr(), cache: 'no-store' })
+    if (!r.ok) return null
+    const j = await r.json().catch(() => null)
+    if (!Array.isArray(j)) return null
+    const f = j.find(x => x.name === path.slice(cut + 1))
+    return f ? f.sha : null
   },
   // GitHub repond parfois « fichier inconnu » juste apres un commit (le temps
   // que ses serveurs se synchronisent), puis refuse l'envoi parce que le
@@ -88,7 +105,10 @@ const GH = {
     const encoded = btoa(unescape(encodeURIComponent(content)))
     let lastErr = null
     for (let attempt = 1; attempt <= 4; attempt++) {
-      const sha = await this.getFileSha(path)
+      // Des la 2e tentative on passe par le listing : si la 1re a echoue faute
+      // de sha, c'est precisement que la lecture directe mentait.
+      const sha = attempt === 1 ? await this.getFileSha(path)
+        : (await this.shaFromListing(path)) ?? await this.getFileSha(path)
       const body = { message, content: encoded, branch: this.branch }
       if (sha) body.sha = sha
       const r = await fetch(this._url(path), { method: 'PUT', headers: { ...this._hdr(), 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
