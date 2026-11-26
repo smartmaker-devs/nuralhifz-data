@@ -1,0 +1,186 @@
+{
+  "schema_version": 3,
+  "granularity": "thumn",
+  "surah": 5,
+  "surah_name_ar": "المائدة",
+  "segment_count": 18,
+  "inner_boundaries": 17,
+  "reciter": "al_qari_yassin",
+  "reciter_name": "Yassine Al-Jazairi",
+  "audio_url": "https://github.com/smartmaker-devs/nuralhifz-data/releases/download/audio-jazairi-v1/005.mp3",
+  "audio_duration": 3745.880833,
+  "marked_at": "2026-11-26T15:35:27.072Z",
+  "segments": [
+    {
+      "eighth_id": 84,
+      "name_ar": "النصف",
+      "hizb": 11,
+      "first_verse": 1,
+      "last_verse": 3,
+      "start": 0,
+      "end": 99.899614,
+      "continues_before": true
+    },
+    {
+      "eighth_id": 85,
+      "name_ar": "خمسة أثمان",
+      "hizb": 11,
+      "first_verse": 4,
+      "last_verse": 6,
+      "start": 99.899614,
+      "end": 272.593622
+    },
+    {
+      "eighth_id": 86,
+      "name_ar": "ثلاثة أرباع",
+      "hizb": 11,
+      "first_verse": 7,
+      "last_verse": 12,
+      "start": 272.593622,
+      "end": 485.453863
+    },
+    {
+      "eighth_id": 87,
+      "name_ar": "سبعة أثمان",
+      "hizb": 11,
+      "first_verse": 13,
+      "last_verse": 18,
+      "start": 485.453863,
+      "end": 683.282315
+    },
+    {
+      "eighth_id": 88,
+      "name_ar": "الثمن الأخير",
+      "hizb": 11,
+      "first_verse": 19,
+      "last_verse": 24,
+      "start": 683.282315,
+      "end": 873.425261
+    },
+    {
+      "eighth_id": 89,
+      "name_ar": "الثمن الأول",
+      "hizb": 12,
+      "first_verse": 25,
+      "last_verse": 34,
+      "start": 873.425261,
+      "end": 1088.674797,
+      "shared_boundary": true,
+      "last_verse_partial": true,
+      "last_verse_char_offset": 233,
+      "ends_mid_verse": true
+    },
+    {
+      "eighth_id": 90,
+      "name_ar": "الربع",
+      "hizb": 12,
+      "first_verse": 34,
+      "last_verse": 42,
+      "start": 1088.674797,
+      "end": 1268.858102,
+      "shared_boundary": true,
+      "first_verse_partial": true,
+      "first_verse_char_offset": 234
+    },
+    {
+      "eighth_id": 91,
+      "name_ar": "ثلاثة أثمان",
+      "hizb": 12,
+      "first_verse": 43,
+      "last_verse": 46,
+      "start": 1268.858102,
+      "end": 1461.786283
+    },
+    {
+      "eighth_id": 92,
+      "name_ar": "النصف",
+      "hizb": 12,
+      "first_verse": 47,
+      "last_verse": 50,
+      "start": 1461.786283,
+      "end": 1634.147249
+    },
+    {
+      "eighth_id": 93,
+      "name_ar": "خمسة أثمان",
+      "hizb": 12,
+      "first_verse": 51,
+      "last_verse": 59,
+      "start": 1634.147249,
+      "end": 1913.279122
+    },
+    {
+      "eighth_id": 94,
+      "name_ar": "ثلاثة أرباع",
+      "hizb": 12,
+      "first_verse": 60,
+      "last_verse": 68,
+      "start": 1913.279122,
+      "end": 2178.65873
+    },
+    {
+      "eighth_id": 95,
+      "name_ar": "سبعة أثمان",
+      "hizb": 12,
+      "first_verse": 69,
+      "last_verse": 74,
+      "start": 2178.65873,
+      "end": 2381.747561
+    },
+    {
+      "eighth_id": 96,
+      "name_ar": "الثمن الأخير",
+      "hizb": 12,
+      "first_verse": 75,
+      "last_verse": 83,
+      "start": 2381.747561,
+      "end": 2580.057787
+    },
+    {
+      "eighth_id": 97,
+      "name_ar": "الثمن الأول",
+      "hizb": 13,
+      "first_verse": 84,
+      "last_verse": 91,
+      "start": 2580.057787,
+      "end": 2797.060997
+    },
+    {
+      "eighth_id": 98,
+      "name_ar": "الربع",
+      "hizb": 13,
+      "first_verse": 92,
+      "last_verse": 98,
+      "start": 2797.060997,
+      "end": 3025.898094
+    },
+    {
+      "eighth_id": 99,
+      "name_ar": "ثلاثة أثمان",
+      "hizb": 13,
+      "first_verse": 99,
+      "last_verse": 107,
+      "start": 3025.898094,
+      "end": 3221.965719
+    },
+    {
+      "eighth_id": 100,
+      "name_ar": "النصف",
+      "hizb": 13,
+      "first_verse": 108,
+      "last_verse": 112,
+      "start": 3221.965719,
+      "end": 3474.064754
+    },
+    {
+      "eighth_id": 101,
+      "name_ar": "خمسة أثمان",
+      "hizb": 13,
+      "first_verse": 113,
+      "last_verse": 122,
+      "start": 3474.064754,
+      "end": 3745.880833
+    }
+  ],
+  "complete": true
+}
